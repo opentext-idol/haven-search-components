@@ -221,12 +221,18 @@
 < :ENV LICENSE_SERVER_HOST : LicenseServerHost
 < :ENV LICENSE_SERVER_PORT : LicenseServerACIPort
 
+[Viewing] < "view.cfg" [Viewing]
+IDOLHost=agentstore
+DistributedConnectorHost=
+
+[UniversalViewing] < "view.cfg" [UniversalViewing]
+Enabled=False
+DocumentStoreHost=content
+
 < "view.cfg" [SSLSettings]
 < "view.cfg" [Service]
 < "view.cfg" [Server]
 < "view.cfg" [EnableSSL]
-< "view.cfg" [Viewing]
-< "view.cfg" [UniversalViewing]
 < "view.cfg" [SSLSection]
 < "view.cfg" [AuthorizationRoles]
 < "view.cfg" [AdminRole]
@@ -857,6 +863,10 @@ Stoplist=english.dat
                                         <LICENSE_SERVER_HOST>${idol.licenseServer.host}</LICENSE_SERVER_HOST>
                                         <LICENSE_SERVER_PORT>${idol.licenseServer.port}</LICENSE_SERVER_PORT>
                                     </env>
+                                    <dependsOn>
+                                        <container>agentstore</container>
+                                        <container>content</container>
+                                    </dependsOn>
                                     <wait>
                                         <log>00-Always: Initialising thread</log>
                                         <time>30000</time>
