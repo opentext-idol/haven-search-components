@@ -19,8 +19,19 @@ import com.hp.autonomy.searchcomponents.core.view.AbstractViewServerServiceIT;
 import com.hp.autonomy.searchcomponents.idol.beanconfiguration.HavenSearchIdolConfiguration;
 import com.hp.autonomy.searchcomponents.idol.search.IdolQueryRestrictions;
 import com.hp.autonomy.searchcomponents.idol.search.IdolSearchResult;
+import com.hp.autonomy.searchcomponents.idol.test.IdolIntegrationTestUtils;
+import org.junit.jupiter.api.BeforeEach;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest(classes = HavenSearchIdolConfiguration.class)
 public class IdolViewServerServiceIT extends AbstractViewServerServiceIT<IdolViewRequest, IdolQueryRestrictions, String, IdolSearchResult, AciErrorException> {
+    @Autowired
+    private IdolIntegrationTestUtils integrationTestUtils;
+
+    @BeforeEach
+    public void setUp() throws Exception {
+        integrationTestUtils.indexIdx("/com/hp/autonomy/searchcomponents/idol/view/view.idx");
+    }
+
 }

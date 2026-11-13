@@ -25,7 +25,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
-import java.time.ZonedDateTime;
 import java.util.Collections;
 
 @SuppressWarnings("WeakerAccess")
@@ -43,14 +42,18 @@ public class IdolTestUtils implements TestUtils<IdolQueryRestrictions> {
     @Autowired
     private Environment environment;
 
+    public String getDbName() {
+        return environment.getProperty(TEST_DATABASE_PROPERTY, DEFAULT_TEST_DATABASE);
+    }
+
     @Override
     public IdolQueryRestrictions buildQueryRestrictions() {
         return queryRestrictionsBuilderFactory.getObject()
             .queryText("*")
             .fieldText("")
-            .database(environment.getProperty(TEST_DATABASE_PROPERTY, DEFAULT_TEST_DATABASE))
+            .database(getDbName())
             .minDate(null)
-            .maxDate(ZonedDateTime.now())
+            .maxDate(null)
             .minScore(0)
             .languageType(null)
             .anyLanguage(true)

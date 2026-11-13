@@ -15,11 +15,13 @@
 package com.hp.autonomy.searchcomponents.core.parametricvalues;
 
 import com.google.common.collect.ImmutableMap;
+import com.hp.autonomy.searchcomponents.core.AbstractBaseIT;
 import com.hp.autonomy.searchcomponents.core.fields.FieldsRequest;
 import com.hp.autonomy.searchcomponents.core.fields.FieldsRequestBuilder;
 import com.hp.autonomy.searchcomponents.core.fields.FieldsService;
 import com.hp.autonomy.searchcomponents.core.fields.TagNameFactory;
 import com.hp.autonomy.searchcomponents.core.search.QueryRestrictions;
+import com.hp.autonomy.searchcomponents.core.search.SearchResult;
 import com.hp.autonomy.searchcomponents.core.test.TestUtils;
 import com.hp.autonomy.types.requests.idol.actions.tags.*;
 import com.hp.autonomy.types.requests.idol.actions.tags.params.FieldTypeParam;
@@ -44,13 +46,14 @@ import static org.hamcrest.Matchers.*;
 @ExtendWith(SpringExtension.class)
 @AutoConfigureJson
 public abstract class AbstractParametricValuesServiceIT<
-    R extends ParametricRequest<Q>,
-    F extends FieldsRequest,
-    FB extends FieldsRequestBuilder<F, ?>,
-    Q extends QueryRestrictions<S>,
-    S extends Serializable,
-    E extends Exception
-    > {
+        R extends ParametricRequest<Q>,
+        F extends FieldsRequest,
+        FB extends FieldsRequestBuilder<F, ?>,
+        Q extends QueryRestrictions<S>,
+        D extends SearchResult,
+        S extends Serializable,
+        E extends Exception
+> extends AbstractBaseIT<Q, D, E> {
     @Autowired
     protected ObjectFactory<ParametricRequestBuilder<R, Q, ?>> parametricRequestBuilderFactory;
     @Autowired

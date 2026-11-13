@@ -15,6 +15,7 @@
 package com.hp.autonomy.searchcomponents.idol.test;
 
 import com.autonomy.aci.client.transport.AciServerDetails;
+import com.autonomy.nonaci.ServerDetails;
 import com.hp.autonomy.frontend.configuration.ConfigService;
 import com.hp.autonomy.frontend.configuration.server.ServerConfig;
 import com.hp.autonomy.searchcomponents.core.config.FieldsInfo;
@@ -39,6 +40,8 @@ public class IdolTestConfiguration {
     public static final String CONTENT_HOST = "localhost";
     public static final String CONTENT_PORT_PROPERTY = "test.content.port";
     public static final int CONTENT_PORT = 20000;
+    public static final String CONTENT_INDEX_PORT_PROPERTY = "test.content.index.port";
+    public static final int CONTENT_INDEX_PORT = 20001;
     public static final String VIEW_SERVER_HOST_PROPERTY = "test.view.host";
     public static final String VIEW_SERVER_HOST = "localhost";
     public static final String VIEW_SERVER_PORT_PROPERTY = "test.view.port";
@@ -83,8 +86,13 @@ public class IdolTestConfiguration {
                 getProperty(CONTENT_HOST_PROPERTY, CONTENT_HOST),
                 getIntProperty(CONTENT_PORT_PROPERTY, CONTENT_PORT)
         );
+        final ServerDetails contentIndexServerDetails = new ServerDetails(
+                getProperty(CONTENT_HOST_PROPERTY, CONTENT_HOST),
+                getIntProperty(CONTENT_INDEX_PORT_PROPERTY, CONTENT_INDEX_PORT)
+        );
 
         Mockito.lenient().when(config.getContentAciServerDetails()).thenReturn(contentAciServerDetails);
+        Mockito.lenient().when(config.getContentIndexServerDetails()).thenReturn(contentIndexServerDetails);
         Mockito.lenient().when(config.getQueryManipulation()).thenReturn(queryManipulationConfig);
         Mockito.lenient().when(config.getViewConfig()).thenReturn(viewConfig);
         Mockito.lenient().when(config.getAnswerServer()).thenReturn(answerServerConfig);

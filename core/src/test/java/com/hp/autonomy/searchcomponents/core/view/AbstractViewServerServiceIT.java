@@ -14,6 +14,7 @@
 
 package com.hp.autonomy.searchcomponents.core.view;
 
+import com.hp.autonomy.searchcomponents.core.AbstractBaseIT;
 import com.hp.autonomy.searchcomponents.core.search.QueryRestrictions;
 import com.hp.autonomy.searchcomponents.core.search.SearchResult;
 import com.hp.autonomy.searchcomponents.core.test.IntegrationTestUtils;
@@ -33,7 +34,13 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @SuppressWarnings("SpringJavaAutowiredMembersInspection")
 @ExtendWith(SpringExtension.class)
 @AutoConfigureJson
-public abstract class AbstractViewServerServiceIT<R extends ViewRequest<S>, Q extends QueryRestrictions<S>, S extends Serializable, D extends SearchResult, E extends Exception> {
+public abstract class AbstractViewServerServiceIT<
+        R extends ViewRequest<S>,
+        Q extends QueryRestrictions<S>,
+        S extends Serializable,
+        D extends SearchResult,
+        E extends Exception
+> extends AbstractBaseIT<Q, D, E> {
     @Autowired
     protected ViewServerService<R, S, E> viewServerService;
 

@@ -1,0 +1,49 @@
+#DREREFERENCE doc-1
+#DRETITLE Document 1
+#DREDBNAME Default
+#DRECONTENT
+The document text for document one.
+#DREENDDOC
+#DREREFERENCE doc-2
+#DRETITLE Document 2
+#DREDBNAME Default
+#DRECONTENT
+The document text for document two.
+#DREENDDOC
+#DREREFERENCE doc-3
+#DRETITLE Document 3
+#DREDBNAME Default
+#DRECONTENT
+An apple a day keeps the doctor away, and an xor gate keeps the circuit simple.
+#DREENDDOC
+#DREREFERENCE doc-4
+#DRETITLE Document 4
+#DREDBNAME Default
+#DRECONTENT
+The apple orchard was planted last spring, next to the xor research lab.
+#DREENDDOC
+#DREREFERENCE doc-5
+#DRETITLE Document 5
+#DREDBNAME Default
+#DRECONTENT
+She baked an apple pie for dessert while debugging an xor function.
+#DREENDDOC
+#DREREFERENCE doc-6
+#DRETITLE Document 6
+#DREDBNAME Default
+#DRECONTENT
+The apple tree in the garden produces fruit every autumn, as reliably as xor flips bits.
+#DREENDDOC
+#DREREFERENCE doc-7
+#DRETITLE Document 7
+#DREDBNAME Default
+#DRECONTENT
+Fresh apple juice is sold at the market by a vendor who loves xor puzzles.
+#DREENDDOC
+#DREREFERENCE doc-8
+#DRETITLE Document 8
+#DREDBNAME Default
+#DRECONTENT
+A green apple tastes more sour than a red one, and xor is more exclusive than or.
+#DREENDDOC
+#DREENDDATA

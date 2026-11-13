@@ -14,6 +14,10 @@
 
 package com.hp.autonomy.searchcomponents.core.typeahead;
 
+import com.hp.autonomy.searchcomponents.core.AbstractBaseIT;
+import com.hp.autonomy.searchcomponents.core.search.QueryRestrictions;
+import com.hp.autonomy.searchcomponents.core.search.SearchResult;
+import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,17 +31,12 @@ import static org.hamcrest.Matchers.is;
 @SuppressWarnings("SpringJavaAutowiredMembersInspection")
 @ExtendWith(SpringExtension.class)
 @AutoConfigureJson
-public abstract class AbstractTypeAheadServiceIT<E extends Exception> {
-    @Autowired
-    protected TypeAheadService<E> typeAheadService;
+@RequiredArgsConstructor
+public abstract class AbstractTypeAheadServiceIT<Q extends QueryRestrictions<?>, D extends SearchResult, E extends Exception> extends AbstractBaseIT<Q, D, E> {
+    @Autowired protected TypeAheadService<E> typeAheadService;
 
     private final String inputText;
     private final String expectedSuggestion;
-
-    protected AbstractTypeAheadServiceIT(final String inputText, final String expectedSuggestion) {
-        this.inputText = inputText;
-        this.expectedSuggestion = expectedSuggestion;
-    }
 
     @Test
     public void getsSuggestions() throws E {
