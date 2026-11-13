@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<autnresponse xmlns:autn="http://schemas.autonomy.com/aci/">
+    <action>GETSTATUS</action>
+    <response>SUCCESS</response>
+    <responsedata>
+        <indexqueue>
+            <indexqueuereceived>0</indexqueuereceived>
+            <indexqueuecompleted>0</indexqueuecompleted>
+            <indexqueuequeued>0</indexqueuequeued>
+            <initialid>0</initialid>
+        </indexqueue>
+    </responsedata>
+</autnresponse>
+

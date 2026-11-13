@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!--
+
+    Copyright 2021-2026 Open Text.
+
+    The only warranties for products and services of Open Text and its
+    affiliates and licensors ("Open Text") are as may be set forth in the
+    express warranty statements accompanying such products and services.
+    Nothing herein should be construed as constituting an additional
+    warranty. Open Text shall not be liable for technical or editorial
+    errors or omissions contained herein. The information contained herein
+    is subject to change without notice.
+
+    Except as specifically indicated otherwise, this document contains
+    confidential information and a valid license is required for possession,
+    use or copying. If this work is provided to the U.S. Government,
+    consistent with FAR 12.211 and 12.212, Commercial Computer Software,
+    Computer Software Documentation, and Technical Data for Commercial Items
+    are licensed to the U.S. Government under vendor's standard commercial
+    license.
+
+-->
+<autnresponse xmlns:autn='http://schemas.autonomy.com/aci/'>
+    <action>GETQUERYTAGVALUES</action>
+    <response>SUCCESS</response>
+    <responsedata>
+        <autn:number_of_fields>1</autn:number_of_fields>
+        <autn:predicted>false</autn:predicted>
+        <autn:field>
+            <autn:name>XML/DOCUMENT/PROPERTY1ENTITY1CLOTHINGRESULTENTITY1PAGE/NUMBER</autn:name>
+            <autn:number_of_values>0</autn:number_of_values>
+            <autn:values>99</autn:values>
+            <autn:valuesum>200.00</autn:valuesum>
+            <autn:valueaverage>2.02</autn:valueaverage>
+            <autn:valuemin>0.00</autn:valuemin>
+            <autn:valuemax>4.00</autn:valuemax>
+            <autn:valuepercentile percentile="100">4.00</autn:valuepercentile>
+        </autn:field>
+    </responsedata>
+</autnresponse>

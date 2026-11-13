@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!--
+
+    Copyright 2021-2026 Open Text.
+
+    The only warranties for products and services of Open Text and its
+    affiliates and licensors ("Open Text") are as may be set forth in the
+    express warranty statements accompanying such products and services.
+    Nothing herein should be construed as constituting an additional
+    warranty. Open Text shall not be liable for technical or editorial
+    errors or omissions contained herein. The information contained herein
+    is subject to change without notice.
+
+    Except as specifically indicated otherwise, this document contains
+    confidential information and a valid license is required for possession,
+    use or copying. If this work is provided to the U.S. Government,
+    consistent with FAR 12.211 and 12.212, Commercial Computer Software,
+    Computer Software Documentation, and Technical Data for Commercial Items
+    are licensed to the U.S. Government under vendor's standard commercial
+    license.
+
+-->
+<autnresponse xmlns:autn="http://schemas.autonomy.com/aci/">
+    <action>INDEXERGETSTATUS</action>
+    <response>SUCCESS</response>
+    <responsedata>
+        <timeformat>YYYY/MM/DD HH:NN:SS</timeformat>
+        <state>Running</state>
+        <item>
+            <id>3</id>
+            <origin_ip>172.25.0.1</origin_ip>
+            <received_time>2024/03/13 10:06:28</received_time>
+            <start_time>2024/03/13 10:06:28</start_time>
+            <end_time>2024/03/13 10:06:29</end_time>
+            <duration_secs>1</duration_secs>
+            <percentage_processed>100</percentage_processed>
+            <documents_processed>0</documents_processed>
+            <documents_deleted>0</documents_deleted>
+            <status>34</status>
+            <description>In Progress</description>
+            <docidrange/>
+            <index_command>/DREADD</index_command>
+        </item>
+    </responsedata>
+</autnresponse>

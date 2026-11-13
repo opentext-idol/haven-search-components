@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!--
+
+    Copyright 2021-2026 Open Text.
+
+    The only warranties for products and services of Open Text and its
+    affiliates and licensors ("Open Text") are as may be set forth in the
+    express warranty statements accompanying such products and services.
+    Nothing herein should be construed as constituting an additional
+    warranty. Open Text shall not be liable for technical or editorial
+    errors or omissions contained herein. The information contained herein
+    is subject to change without notice.
+
+    Except as specifically indicated otherwise, this document contains
+    confidential information and a valid license is required for possession,
+    use or copying. If this work is provided to the U.S. Government,
+    consistent with FAR 12.211 and 12.212, Commercial Computer Software,
+    Computer Software Documentation, and Technical Data for Commercial Items
+    are licensed to the U.S. Government under vendor's standard commercial
+    license.
+
+-->
+<autnresponse xmlns:autn='http://schemas.autonomy.com/aci/'>
+    <action>QUERY</action>
+    <response>SUCCESS</response>
+    <responsedata>
+        <autn:numhits>3</autn:numhits>
+        <autn:hit>
+            <autn:reference>3437549</autn:reference>
+            <autn:id>14631</autn:id>
+            <autn:section>0</autn:section>
+            <autn:weight>92.97</autn:weight>
+            <autn:links>CAMBRIDG</autn:links>
+            <autn:database>locations</autn:database>
+            <autn:title>Cambridge Park</autn:title>
+            <autn:content>
+                <DOCUMENT>
+                    <DREREFERENCE>9972622</DREREFERENCE>
+                    <PLACE_COUNTRY_CODE>AU</PLACE_COUNTRY_CODE>
+                    <PLACE_CONTINENT>Oceania</PLACE_CONTINENT>
+                    <ASCIINAME>Cambridge Park</ASCIINAME>
+                    <UTF8NAME>Cambridge Park</UTF8NAME>
+                    <LAT>-33.74784</LAT>
+                    <LON>150.72208</LON>
+                    <PLACE_REGION1>New South Wales</PLACE_REGION1>
+                    <PLACE_REGION2>Penrith Municipality</PLACE_REGION2>
+                    <PLACE_TYPE>populated place</PLACE_TYPE>
+                    <PLACE_POPULATION>6646</PLACE_POPULATION>
+                    <PLACE_TIMEZONE>11</PLACE_TIMEZONE>
+                    <WIKIDATA>3437549</WIKIDATA>
+                    <WIKIPEDIA_ENG>Cambridge Park, New South Wales</WIKIPEDIA_ENG>
+                    <WIKIPEDIA_RANK>275</WIKIPEDIA_RANK>
+                    <DRETITLE>Cambridge Park</DRETITLE>
+                    <CHECK>Cambridge Park</CHECK>
+                    <AGENTBOOL>"Cambridge Park"</AGENTBOOL>
+                    <DRECONTENT>CAMBRIDGE NEW SOUTH WALES
+                    </DRECONTENT>
+                </DOCUMENT>
+            </autn:content>
+        </autn:hit>
+        <autn:hit>
+            <autn:reference>1028261</autn:reference>
+            <autn:id>222879</autn:id>
+            <autn:section>0</autn:section>
+            <autn:weight>92.88</autn:weight>
+            <autn:links>CAMBRIDG</autn:links>
+            <autn:database>locations</autn:database>
+            <autn:title>Cambridge</autn:title>
+            <autn:content>
+                <DOCUMENT>
+                    <DREREFERENCE>2192707</DREREFERENCE>
+                    <PLACE_COUNTRY_CODE>NZ</PLACE_COUNTRY_CODE>
+                    <PLACE_CONTINENT>Oceania</PLACE_CONTINENT>
+                    <ASCIINAME>Cambridge</ASCIINAME>
+                    <UTF8NAME>Cambridge</UTF8NAME>
+                    <LAT>-37.88333</LAT>
+                    <LON>175.46667</LON>
+                    <PLACE_REGION1>Waikato</PLACE_REGION1>
+                    <PLACE_TYPE>regionX</PLACE_TYPE>
+                    <PLACE_TIMEZONE>13</PLACE_TIMEZONE>
+                    <WIKIDATA>1028261</WIKIDATA>
+                    <WIKIPEDIA_ENG>Cambridge, New Zealand</WIKIPEDIA_ENG>
+                    <WIKIPEDIA_IMAGE>https://upload.wikimedia.org/wikipedia/commons/5/52/Hamilton_Puketaha_&amp;amp;_Cambridge_War_Memorials.jpg</WIKIPEDIA_IMAGE>
+                    <WIKIPEDIA_RANK>1408</WIKIPEDIA_RANK>
+                    <DRETITLE>Cambridge</DRETITLE>
+                    <CHECK>Cambridge</CHECK>
+                    <AGENTBOOL/>
+                    <DRECONTENT>WAIKATO
+                    </DRECONTENT>
+                </DOCUMENT>
+            </autn:content>
+        </autn:hit>
+        <autn:hit>
+            <autn:reference>350</autn:reference>
+            <autn:id>119411</autn:id>
+            <autn:section>0</autn:section>
+            <autn:weight>92.81</autn:weight>
+            <autn:links>CAMBRIDG</autn:links>
+            <autn:database>locations</autn:database>
+            <autn:title>Cambridge</autn:title>
+            <autn:content>
+                <DOCUMENT>
+                    <DREREFERENCE>2653941</DREREFERENCE>
+                    <PLACE_COUNTRY_CODE>GB</PLACE_COUNTRY_CODE>
+                    <PLACE_CONTINENT>Europe</PLACE_CONTINENT>
+                    <ASCIINAME>Cambridge</ASCIINAME>
+                    <UTF8NAME>Cambridge</UTF8NAME>
+                    <LAT>52.2</LAT>
+                    <LON>0.11667</LON>
+                    <PLACE_REGION1>England</PLACE_REGION1>
+                    <PLACE_REGION2>Cambridgeshire</PLACE_REGION2>
+                    <PLACE_TYPE>populated place</PLACE_TYPE>
+                    <PLACE_POPULATION>145674</PLACE_POPULATION>
+                    <PLACE_TIMEZONE>0</PLACE_TIMEZONE>
+                    <WIKIDATA>350</WIKIDATA>
+                    <WIKIPEDIA_ENG>Cambridge</WIKIPEDIA_ENG>
+                    <WIKIPEDIA_IMAGE>https://upload.wikimedia.org/wikipedia/commons/b/b4/KingsCollegeChapelWest.jpg
+                    </WIKIPEDIA_IMAGE>
+                    <WIKIPEDIA_RANK>2528</WIKIPEDIA_RANK>
+                    <DRETITLE>Cambridge</DRETITLE>
+                    <CHECK>Cambridge</CHECK>
+                    <AGENTBOOL>"Cambridge, England"</AGENTBOOL>
+                    <DRECONTENT>CAMBRIDGE ENGLAND
+                    </DRECONTENT>
+                </DOCUMENT>
+            </autn:content>
+        </autn:hit>
+    </responsedata>
+</autnresponse>
