@@ -1,0 +1,7 @@
+#DREREFERENCE http://localhost:9080/action=help
+#DRETITLE Document 1
+#DREDBNAME Default
+#DRECONTENT
+The document text.
+#DREENDDOC
+#DREENDDATA

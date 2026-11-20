@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright 2021-2026 Open Text.
+
+    The only warranties for products and services of Open Text and its
+    affiliates and licensors ("Open Text") are as may be set forth in the
+    express warranty statements accompanying such products and services.
+    Nothing herein should be construed as constituting an additional
+    warranty. Open Text shall not be liable for technical or editorial
+    errors or omissions contained herein. The information contained herein
+    is subject to change without notice.
+
+    Except as specifically indicated otherwise, this document contains
+    confidential information and a valid license is required for possession,
+    use or copying. If this work is provided to the U.S. Government,
+    consistent with FAR 12.211 and 12.212, Commercial Computer Software,
+    Computer Software Documentation, and Technical Data for Commercial Items
+    are licensed to the U.S. Government under vendor's standard commercial
+    license.
+
+-->
+<autnresponse xmlns:autn="http://schemas.autonomy.com/aci/">
+  <action>QUERY</action>
+  <response>SUCCESS</response>
+  <responsedata>
+    <autn:numhits>6</autn:numhits>
+    <autn:querysummary>looking at options that support, digital offerings to your market, website is currently unavailable</autn:querysummary>
+    <autn:qs>
+      <autn:element pdocs="3" poccs="3" cluster="0" docs="3">Park</autn:element>
+      <autn:element pdocs="2" poccs="2" cluster="1" docs="2">looking at options that support</autn:element>
+      <autn:element pdocs="2" poccs="2" cluster="0" docs="2">digital offerings to your market</autn:element>
+      <autn:element pdocs="1" poccs="1" cluster="0" docs="1">website is currently unavailable</autn:element>
+      <autn:element pdocs="1" poccs="1" cluster="1" docs="1">Unfortunately</autn:element>
+    </autn:qs>
+  </responsedata>
+</autnresponse>

@@ -17,7 +17,9 @@ package com.hp.autonomy.searchcomponents.idol.search;
 import com.autonomy.aci.client.services.AciErrorException;
 import com.hp.autonomy.searchcomponents.core.search.*;
 import com.hp.autonomy.searchcomponents.idol.beanconfiguration.HavenSearchIdolConfiguration;
+import com.hp.autonomy.searchcomponents.idol.test.IdolIntegrationTestUtils;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.ObjectFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,8 +35,13 @@ import static org.hamcrest.core.Is.is;
 @SuppressWarnings("SpringJavaAutowiredMembersInspection")
 @SpringBootTest(classes = HavenSearchIdolConfiguration.class)
 public class IdolDocumentServiceIT extends AbstractDocumentServiceIT<IdolQueryRequest, IdolSuggestRequest, IdolGetContentRequest, IdolQueryRestrictions, IdolSearchResult, AciErrorException> {
-    @Autowired
-    private ObjectFactory<IdolQueryRestrictionsBuilder> queryRestrictionsBuilder;
+    @Autowired private ObjectFactory<IdolQueryRestrictionsBuilder> queryRestrictionsBuilder;
+    @Autowired private IdolIntegrationTestUtils integrationTestUtils;
+
+    @BeforeEach
+    public void setUp() throws Exception {
+        integrationTestUtils.indexIdx("/com/hp/autonomy/searchcomponents/idol/search/search.idx");
+    }
 
     @Test
     public void getStateTokenAndResultCount() {

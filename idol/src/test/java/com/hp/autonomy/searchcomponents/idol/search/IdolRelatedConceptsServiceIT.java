@@ -17,9 +17,19 @@ package com.hp.autonomy.searchcomponents.idol.search;
 import com.autonomy.aci.client.services.AciErrorException;
 import com.hp.autonomy.searchcomponents.core.search.AbstractRelatedConceptsServiceIT;
 import com.hp.autonomy.searchcomponents.idol.beanconfiguration.HavenSearchIdolConfiguration;
+import com.hp.autonomy.searchcomponents.idol.test.IdolIntegrationTestUtils;
 import com.opentext.idol.types.responses.QsElement;
+import org.junit.jupiter.api.BeforeEach;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest(classes = HavenSearchIdolConfiguration.class)
-public class IdolRelatedConceptsServiceIT extends AbstractRelatedConceptsServiceIT<IdolRelatedConceptsRequest, QsElement, IdolQueryRestrictions, AciErrorException> {
+public class IdolRelatedConceptsServiceIT extends AbstractRelatedConceptsServiceIT<IdolRelatedConceptsRequest, QsElement, IdolQueryRestrictions, IdolSearchResult, AciErrorException> {
+    @Autowired private IdolIntegrationTestUtils integrationTestUtils;
+
+    @BeforeEach
+    public void setUp() throws Exception {
+        integrationTestUtils.indexIdx("/com/hp/autonomy/searchcomponents/idol/search/search.idx");
+    }
+
 }

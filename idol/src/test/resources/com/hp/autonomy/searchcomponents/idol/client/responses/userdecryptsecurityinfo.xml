@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!--
+
+    Copyright 2021-2026 Open Text.
+
+    The only warranties for products and services of Open Text and its
+    affiliates and licensors ("Open Text") are as may be set forth in the
+    express warranty statements accompanying such products and services.
+    Nothing herein should be construed as constituting an additional
+    warranty. Open Text shall not be liable for technical or editorial
+    errors or omissions contained herein. The information contained herein
+    is subject to change without notice.
+
+    Except as specifically indicated otherwise, this document contains
+    confidential information and a valid license is required for possession,
+    use or copying. If this work is provided to the U.S. Government,
+    consistent with FAR 12.211 and 12.212, Commercial Computer Software,
+    Computer Software Documentation, and Technical Data for Commercial Items
+    are licensed to the U.S. Government under vendor's standard commercial
+    license.
+
+-->
+<autnresponse xmlns:autn='http://schemas.autonomy.com/aci/'>
+    <action>USERDECRYPTSECURITYINFO</action>
+    <response>SUCCESS</response>
+    <responsedata>
+        <autn:decryptedsecurity>
+            <autn:section>
+                <autn:sectionname>DBs</autn:sectionname>
+                <autn:key>
+                    <autn:keyname>names</autn:keyname>
+                    <autn:keyvalue>Archive+News+cfs+facts</autn:keyvalue>
+                </autn:key>
+            </autn:section>
+
+            <autn:section>
+                <autn:sectionname>NT_V4</autn:sectionname>
+                <autn:key>
+                    <autn:keyname>u</autn:keyname>
+                    <autn:keyvalue>test</autn:keyvalue>
+                </autn:key>
+                <autn:key>
+                    <autn:keyname>test</autn:keyname>
+                    <autn:keyvalue>val</autn:keyvalue>
+                </autn:key>
+            </autn:section>
+
+            <autn:section>
+                <autn:sectionname>SECURITY</autn:sectionname>
+                <autn:key>
+                    <autn:keyname>0</autn:keyname>
+                    <autn:keyvalue>NT_V4</autn:keyvalue>
+                </autn:key>
+                <autn:key>
+                    <autn:keyname>Number</autn:keyname>
+                    <autn:keyvalue>1</autn:keyvalue>
+                </autn:key>
+                <autn:key>
+                    <autn:keyname>ExpireTime</autn:keyname>
+                    <autn:keyvalue>1719409574</autn:keyvalue>
+                </autn:key>
+                <autn:key>
+                    <autn:keyname>Version</autn:keyname>
+                    <autn:keyvalue>2</autn:keyvalue>
+                </autn:key>
+            </autn:section>
+
+        </autn:decryptedsecurity>
+    </responsedata>
+</autnresponse>

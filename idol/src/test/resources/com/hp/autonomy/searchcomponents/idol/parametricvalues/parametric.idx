@@ -1,0 +1,11 @@
+#DREREFERENCE doc-1
+#DRETITLE Document 1
+#DREDBNAME Default
+#DREFIELD test_param="value-a"
+#DREFIELD test_param="value-b"
+#DREFIELD test_param="value-c"
+#DREFIELD test_num="12"
+#DREFIELD test_num="138"
+#DREFIELD test_num="3005"
+#DREENDDOC
+#DREENDDATA

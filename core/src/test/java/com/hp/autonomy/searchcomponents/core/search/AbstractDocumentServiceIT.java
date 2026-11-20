@@ -14,6 +14,7 @@
 
 package com.hp.autonomy.searchcomponents.core.search;
 
+import com.hp.autonomy.searchcomponents.core.AbstractBaseIT;
 import com.hp.autonomy.searchcomponents.core.test.IntegrationTestUtils;
 import com.hp.autonomy.types.requests.Documents;
 import org.junit.jupiter.api.Test;
@@ -31,7 +32,14 @@ import static org.hamcrest.Matchers.*;
 @SuppressWarnings("SpringJavaAutowiredMembersInspection")
 @ExtendWith(SpringExtension.class)
 @AutoConfigureJson
-public abstract class AbstractDocumentServiceIT<RQ extends QueryRequest<Q>, RS extends SuggestRequest<Q>, RC extends GetContentRequest<?>, Q extends QueryRestrictions<?>, D extends SearchResult, E extends Exception> {
+public abstract class AbstractDocumentServiceIT<
+        RQ extends QueryRequest<Q>,
+        RS extends SuggestRequest<Q>,
+        RC extends GetContentRequest<?>,
+        Q extends QueryRestrictions<?>,
+        D extends SearchResult,
+        E extends Exception
+> extends AbstractBaseIT<Q, D, E> {
     @Autowired
     protected DocumentsService<RQ, RS, RC, Q, D, E> documentsService;
 

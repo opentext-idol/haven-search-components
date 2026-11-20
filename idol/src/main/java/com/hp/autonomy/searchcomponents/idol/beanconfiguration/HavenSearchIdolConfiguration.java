@@ -21,10 +21,15 @@ import com.autonomy.aci.client.services.impl.AciServiceImpl;
 import com.autonomy.aci.client.transport.AciHttpClient;
 import com.autonomy.aci.client.transport.AciServerDetails;
 import com.autonomy.aci.client.transport.impl.AciHttpClientImpl;
+import com.autonomy.nonaci.ServerDetails;
+import com.autonomy.nonaci.indexing.IndexingService;
+import com.autonomy.nonaci.indexing.impl.IndexingServiceImpl;
 import com.hp.autonomy.frontend.configuration.ConfigService;
 import com.hp.autonomy.frontend.configuration.aci.AbstractConfigurableAciService;
+import com.hp.autonomy.frontend.configuration.aci.AbstractConfigurableIndexingService;
 import com.hp.autonomy.frontend.configuration.authentication.CommunityPrincipal;
 import com.hp.autonomy.searchcomponents.idol.answer.configuration.AnswerServerConfig;
+import com.hp.autonomy.searchcomponents.idol.client.IdolContentIndexClient;
 import com.hp.autonomy.searchcomponents.idol.configuration.IdolSearchCapable;
 import com.hp.autonomy.searchcomponents.idol.configuration.QueryManipulation;
 import com.hpe.bigdata.frontend.spring.authentication.AuthenticationInformationRetriever;
@@ -65,6 +70,12 @@ public class HavenSearchIdolConfiguration<C extends IdolSearchCapable> {
      * Use this in an {@link Qualifier} tag to access this implementation via autowiring.
      */
     public static final String CONTENT_ACI_SERVICE_BEAN_NAME = "contentAciService";
+
+    /**
+     * The bean name of the root {@link IndexingService} used for indexing into Content.
+     * Use this in an {@link Qualifier} tag to access this implementation via autowiring.
+     */
+    public static final String CONTENT_INDEXING_SERVICE_BEAN_NAME = "contentIndexingService";
 
     /**
      * The bean name of the root {@link AciService} used for queries against QMS.
@@ -133,7 +144,6 @@ public class HavenSearchIdolConfiguration<C extends IdolSearchCapable> {
         return new IdolAnnotationsProcessorFactoryImpl();
     }
 
-
     @Bean
     @ConditionalOnMissingBean(name = CONTENT_ACI_SERVICE_BEAN_NAME)
     public AciService contentAciService(@Qualifier(ACI_SERVICE_BEAN_NAME)
@@ -143,6 +153,17 @@ public class HavenSearchIdolConfiguration<C extends IdolSearchCapable> {
             @Override
             public AciServerDetails getServerDetails() {
                 return configService.getConfig().getContentAciServerDetails();
+            }
+        };
+    }
+
+    @Bean
+    @ConditionalOnMissingBean(name = CONTENT_INDEXING_SERVICE_BEAN_NAME)
+    public IndexingService contentIndexingService(final HttpClient httpClient, final ConfigService<C> configService) {
+        return new AbstractConfigurableIndexingService(new IndexingServiceImpl(httpClient)) {
+            @Override
+            public ServerDetails getServerDetails() {
+                return configService.getConfig().getContentIndexServerDetails();
             }
         };
     }
@@ -239,4 +260,13 @@ public class HavenSearchIdolConfiguration<C extends IdolSearchCapable> {
 
         return HttpClients.custom().setConnectionManager(connectionManager).build();
     }
+
+    @Bean
+    public IdolContentIndexClient idolContentIndexClient(
+            @Qualifier(CONTENT_ACI_SERVICE_BEAN_NAME) final AciService contentAciService,
+            @Qualifier(CONTENT_INDEXING_SERVICE_BEAN_NAME) final IndexingService contentIndexingService
+    ) {
+        return new IdolContentIndexClient(null, contentAciService, contentAciService, contentIndexingService);
+    }
+
 }

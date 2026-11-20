@@ -15,6 +15,7 @@
 package com.hp.autonomy.searchcomponents.idol.configuration;
 
 import com.autonomy.aci.client.transport.AciServerDetails;
+import com.autonomy.nonaci.ServerDetails;
 import com.hp.autonomy.searchcomponents.core.config.HavenSearchCapable;
 import com.hp.autonomy.searchcomponents.idol.answer.configuration.AnswerServerConfig;
 import com.hp.autonomy.searchcomponents.idol.view.configuration.ViewCapable;
@@ -52,6 +53,11 @@ public interface IdolSearchCapable extends HavenSearchCapable, ViewCapable, Idol
      * @return Content engine configuration
      */
     AciServerDetails getContentAciServerDetails();
+
+    /**
+     * @return Content engine indexing configuration
+     */
+    ServerDetails getContentIndexServerDetails();
 
     /**
      * Returns details of Idol Query Manipulation Server

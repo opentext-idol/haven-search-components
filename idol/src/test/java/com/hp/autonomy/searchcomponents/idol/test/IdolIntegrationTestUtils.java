@@ -16,10 +16,35 @@ package com.hp.autonomy.searchcomponents.idol.test;
 
 import com.autonomy.aci.client.services.AciErrorException;
 import com.hp.autonomy.searchcomponents.core.test.IntegrationTestUtils;
+import com.hp.autonomy.searchcomponents.idol.client.IdolContentIndexClient;
 import com.hp.autonomy.searchcomponents.idol.search.IdolQueryRestrictions;
 import com.hp.autonomy.searchcomponents.idol.search.IdolSearchResult;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.io.InputStream;
+
 @Component
+@AllArgsConstructor
 public class IdolIntegrationTestUtils extends IntegrationTestUtils<IdolQueryRestrictions, IdolSearchResult, AciErrorException> {
+    public static final int INDEX_TIMEOUT_MS = 10_000;
+
+    private final IdolTestUtils testUtils;
+    private final IdolContentIndexClient idolContentIndexClient;
+
+    public void indexIdx(final String resourceName) throws Exception {
+        try (final InputStream idxStream = getClass().getResourceAsStream(resourceName)) {
+            idolContentIndexClient.waitForIndexJob(
+                    idolContentIndexClient.addIdxDocs(idxStream, testUtils.getDbName()),
+                    INDEX_TIMEOUT_MS);
+        }
+        idolContentIndexClient.sync(INDEX_TIMEOUT_MS);
+    }
+
+    @Override
+    public void cleanup() throws Exception {
+        super.cleanup();
+        idolContentIndexClient.initialise(INDEX_TIMEOUT_MS);
+    }
+
 }

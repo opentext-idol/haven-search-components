@@ -16,6 +16,7 @@ package com.hp.autonomy.searchcomponents.idol.custom;
 
 import com.autonomy.aci.client.annotations.IdolAnnotationsProcessorFactory;
 import com.autonomy.aci.client.services.AciService;
+import com.autonomy.nonaci.indexing.IndexingService;
 import com.hp.autonomy.frontend.configuration.ConfigService;
 import com.hp.autonomy.frontend.configuration.authentication.CommunityPrincipal;
 import com.hp.autonomy.searchcomponents.idol.configuration.IdolSearchCapable;
@@ -53,6 +54,10 @@ class IdolCustomConfiguration {
         return mock(AciService.class);
     }
 
+    @Bean
+    public IndexingService contentIndexingService() {
+        return mock(IndexingService.class);
+    }
 
     @Bean
     public AciService qmsAciService(@Qualifier(ACI_SERVICE_BEAN_NAME) final AciService aciService, final ConfigService<IdolSearchCapable> configService) {

@@ -31,7 +31,7 @@
         <docker.autoCreateCustomNetworks>true</docker.autoCreateCustomNetworks>
 
         <idol.docker.registry>cs-knowledgediscovery-docker-dev.orgartifactory.swinfra.net</idol.docker.registry>
-        <idol.version>26.3.0</idol.version>
+        <idol.version>26.4.0</idol.version>
         <idol.licenseServer.host>cbgdevdish.swinfra.net</idol.licenseServer.host>
         <idol.licenseServer.port>20000</idol.licenseServer.port>
         <frontend.docker.registry.dev>dev/frontend</frontend.docker.registry.dev>
@@ -221,12 +221,18 @@
 < :ENV LICENSE_SERVER_HOST : LicenseServerHost
 < :ENV LICENSE_SERVER_PORT : LicenseServerACIPort
 
+[Viewing] < "view.cfg" [Viewing]
+IDOLHost=agentstore
+DistributedConnectorHost=
+
+[UniversalViewing] < "view.cfg" [UniversalViewing]
+Enabled=False
+DocumentStoreHost=content
+
 < "view.cfg" [SSLSettings]
 < "view.cfg" [Service]
 < "view.cfg" [Server]
 < "view.cfg" [EnableSSL]
-< "view.cfg" [Viewing]
-< "view.cfg" [UniversalViewing]
 < "view.cfg" [SSLSection]
 < "view.cfg" [AuthorizationRoles]
 < "view.cfg" [AdminRole]
@@ -857,6 +863,10 @@ Stoplist=english.dat
                                         <LICENSE_SERVER_HOST>${idol.licenseServer.host}</LICENSE_SERVER_HOST>
                                         <LICENSE_SERVER_PORT>${idol.licenseServer.port}</LICENSE_SERVER_PORT>
                                     </env>
+                                    <dependsOn>
+                                        <container>agentstore</container>
+                                        <container>content</container>
+                                    </dependsOn>
                                     <wait>
                                         <log>00-Always: Initialising thread</log>
                                         <time>30000</time>
@@ -1224,6 +1234,11 @@ Stoplist=english.dat
     <dependencyManagement>
         <dependencies>
             <dependency>
+                <groupId>com.fasterxml.woodstox</groupId>
+                <artifactId>woodstox-core</artifactId>
+                <version>6.5.1</version>
+            </dependency>
+            <dependency>
                 <groupId>com.hp.autonomy.aci.client</groupId>
                 <artifactId>aci-annotations-processor</artifactId>
                 <version>3.10.0</version>
@@ -1231,7 +1246,7 @@ Stoplist=english.dat
             <dependency>
                 <groupId>com.hp.autonomy.aci.client</groupId>
                 <artifactId>aci-api</artifactId>
-                <version>26.3.1</version>
+                <version>27.1.0-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>com.hp.autonomy.frontend</groupId>
@@ -1272,12 +1287,12 @@ Stoplist=english.dat
             <dependency>
                 <groupId>com.hp.autonomy.frontend</groupId>
                 <artifactId>idol-types</artifactId>
-                <version>25.8.0</version>
+                <version>25.9.0-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>com.hp.autonomy.idol</groupId>
                 <artifactId>indexing-api</artifactId>
-                <version>4.6.0</version>
+                <version>4.7.0-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>com.hp.autonomy.test.xml</groupId>
@@ -1318,6 +1333,21 @@ Stoplist=english.dat
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-lang3</artifactId>
                 <version>3.20.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.persistence</groupId>
+                <artifactId>org.eclipse.persistence.asm</artifactId>
+                <version>9.8.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.persistence</groupId>
+                <artifactId>org.eclipse.persistence.core</artifactId>
+                <version>5.0.0-B08</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.persistence</groupId>
+                <artifactId>org.eclipse.persistence.moxy</artifactId>
+                <version>5.0.0-B08</version>
             </dependency>
             <dependency>
                 <groupId>stax</groupId>

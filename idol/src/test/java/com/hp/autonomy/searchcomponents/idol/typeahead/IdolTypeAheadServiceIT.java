@@ -17,11 +17,24 @@ package com.hp.autonomy.searchcomponents.idol.typeahead;
 import com.autonomy.aci.client.services.AciErrorException;
 import com.hp.autonomy.searchcomponents.core.typeahead.AbstractTypeAheadServiceIT;
 import com.hp.autonomy.searchcomponents.idol.beanconfiguration.HavenSearchIdolConfiguration;
+import com.hp.autonomy.searchcomponents.idol.search.IdolQueryRestrictions;
+import com.hp.autonomy.searchcomponents.idol.search.IdolSearchResult;
+import com.hp.autonomy.searchcomponents.idol.test.IdolIntegrationTestUtils;
+import org.junit.jupiter.api.BeforeEach;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest(classes = HavenSearchIdolConfiguration.class)
-public class IdolTypeAheadServiceIT extends AbstractTypeAheadServiceIT<AciErrorException> {
+public class IdolTypeAheadServiceIT extends AbstractTypeAheadServiceIT<IdolQueryRestrictions, IdolSearchResult, AciErrorException> {
+    @Autowired private IdolIntegrationTestUtils integrationTestUtils;
+
     public IdolTypeAheadServiceIT() {
         super("yod", "yoda");
     }
+
+    @BeforeEach
+    public void setUp() throws Exception {
+        integrationTestUtils.indexIdx("/com/hp/autonomy/searchcomponents/idol/typeahead/typeahead.idx");
+    }
+
 }
