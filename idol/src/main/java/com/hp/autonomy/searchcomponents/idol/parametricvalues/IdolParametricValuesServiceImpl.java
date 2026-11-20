@@ -30,8 +30,8 @@ import com.hp.autonomy.searchcomponents.idol.fields.IdolFieldsService;
 import com.hp.autonomy.searchcomponents.idol.search.HavenSearchAciParameterHandler;
 import com.hp.autonomy.searchcomponents.idol.search.IdolQueryRestrictions;
 import com.hp.autonomy.searchcomponents.idol.search.QueryExecutor;
-import com.hp.autonomy.types.requests.idol.actions.tags.ValueDetails;
 import com.hp.autonomy.types.requests.idol.actions.tags.*;
+import com.hp.autonomy.types.requests.idol.actions.tags.ValueDetails;
 import com.hp.autonomy.types.requests.idol.actions.tags.params.FieldTypeParam;
 import com.hp.autonomy.types.requests.idol.actions.tags.params.GetQueryTagValuesParams;
 import com.hp.autonomy.types.requests.idol.actions.tags.params.SortParam;
@@ -346,8 +346,8 @@ class IdolParametricValuesServiceImpl implements IdolParametricValuesService {
     }
 
     private ZonedDateTime[] parseDateRange(final TagValue tagValue) {
-        final ZonedDateTime min = ZonedDateTime.parse(tagValue.getDate(), DATE_FORMAT);
-        final ZonedDateTime max = ZonedDateTime.parse(tagValue.getEndDate(), DATE_FORMAT);
+        final ZonedDateTime min = IdolParametricValuesService.parseDate(tagValue.getDate());
+        final ZonedDateTime max = IdolParametricValuesService.parseDate(tagValue.getEndDate());
         return new ZonedDateTime[]{min, max};
     }
 
@@ -439,6 +439,6 @@ class IdolParametricValuesServiceImpl implements IdolParametricValuesService {
             ? null
             : AFTER_END_OF_RANGE.equals(date) ? null
             : BEFORE_END_OF_RANGE.equals(date) ? null
-            : ZonedDateTime.parse(date, DATE_FORMAT);
+            : IdolParametricValuesService.parseDate(date);
     }
 }
